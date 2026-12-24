@@ -56,6 +56,7 @@ const Office = () => {
               className={styles.panoramaFallback}
               width={1200}
               height={900}
+              sizes="(max-width: 800px) 150vw, 1200px"
             />
           )}
         </div>
