@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
   // Bundles a minimal server with only the needed dependencies, used by the
   // Docker image
   output: "standalone",
+  headers: async () => [
+    {
+      source: "/:file([^/]+\\.(?:jpg|png))",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=86400, stale-while-revalidate=604800",
+        },
+      ],
+    },
+  ],
   images: {
     remotePatterns: [
       {
