@@ -1,33 +1,43 @@
 "use client"
 
-import { useSyncExternalStore } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useTranslations } from "next-intl"
+import dynamic from "next/dynamic"
 import Image from "next/image"
-import { ReactPhotoSphereViewer } from "react-photo-sphere-viewer"
 
 import * as styles from "./office.module.css"
 
-let webGL2Support: boolean | undefined
+const ReactPhotoSphereViewer = dynamic(
+  () =>
+    import("react-photo-sphere-viewer").then(
+      module => module.ReactPhotoSphereViewer
+    ),
+  { ssr: false }
+)
 
-// Checked once, since creating a WebGL context is not free
-const getWebGL2Support = () => {
-  webGL2Support ??= Boolean(
-    document.createElement("canvas").getContext("webgl2")
-  )
-  return webGL2Support
-}
-
-// WebGL support never changes, so there is nothing to subscribe to
-const subscribe = () => () => {}
+const supportsWebGL2 = () =>
+  Boolean(document.createElement("canvas").getContext("webgl2"))
 
 const Office = () => {
   const t = useTranslations("office")
-  // null on the server, which renders the fallback image
-  const supportsWebGL2 = useSyncExternalStore(
-    subscribe,
-    getWebGL2Support,
-    () => null
-  )
+  const panoramaRef = useRef<HTMLDivElement>(null)
+  const [showPanorama, setShowPanorama] = useState(false)
+
+  useEffect(() => {
+    if (!panoramaRef.current) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        observer.disconnect()
+        setShowPanorama(supportsWebGL2())
+      },
+      { rootMargin: "500px 0px" }
+    )
+    observer.observe(panoramaRef.current)
+
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section id="office">
@@ -35,8 +45,8 @@ const Office = () => {
       <div className={styles.container}>
         <p>{t("text")}</p>
         <p>{t("tip")}</p>
-        <div className={styles.panoramaContainer}>
-          {supportsWebGL2 === true ? (
+        <div ref={panoramaRef} className={styles.panoramaContainer}>
+          {showPanorama ? (
             <ReactPhotoSphereViewer
               width={"100%"}
               height={"100%"}
