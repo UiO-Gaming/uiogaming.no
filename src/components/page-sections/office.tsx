@@ -1,6 +1,8 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useNearViewport } from "@/lib/useNearViewport"
+
+import { useMemo } from "react"
 import { useTranslations } from "next-intl"
 import dynamic from "next/dynamic"
 import Image from "next/image"
@@ -15,29 +17,22 @@ const ReactPhotoSphereViewer = dynamic(
   { ssr: false }
 )
 
+const MAP_URL =
+  "https://use.mazemap.com/embed.html#v=1&config=uio&zlevel=3&center=10.712463,59.932424&zoom=17&campusid=797&sharepoitype=poi&sharepoi=1000986035&utm_medium=iframe"
+
 const supportsWebGL2 = () =>
   Boolean(document.createElement("canvas").getContext("webgl2"))
 
 const Office = () => {
   const t = useTranslations("office")
-  const panoramaRef = useRef<HTMLDivElement>(null)
-  const [showPanorama, setShowPanorama] = useState(false)
-
-  useEffect(() => {
-    if (!panoramaRef.current) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        observer.disconnect()
-        setShowPanorama(supportsWebGL2())
-      },
-      { rootMargin: "500px 0px" }
-    )
-    observer.observe(panoramaRef.current)
-
-    return () => observer.disconnect()
-  }, [])
+  const { ref: panoramaRef, isNear: isPanoramaNear } =
+    useNearViewport<HTMLDivElement>()
+  const { ref: mapRef, isNear: isMapNear } =
+    useNearViewport<HTMLIFrameElement>()
+  const showPanorama = useMemo(
+    () => isPanoramaNear && supportsWebGL2(),
+    [isPanoramaNear]
+  )
 
   return (
     <section id="office">
@@ -72,11 +67,11 @@ const Office = () => {
           height={500}
         />
         <iframe
+          ref={mapRef}
           width={"100%"}
           className={styles.map}
-          src="https://use.mazemap.com/embed.html#v=1&config=uio&zlevel=3&center=10.712463,59.932424&zoom=17&campusid=797&sharepoitype=poi&sharepoi=1000986035&utm_medium=iframe"
+          src={isMapNear ? MAP_URL : undefined}
           allow="geolocation"
-          loading="lazy"
           title="Map by MazeMap"
         ></iframe>
       </div>
