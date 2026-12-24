@@ -28,9 +28,8 @@ export const metadata: Metadata = {
   description:
     "En hobbyforening som ønsker å skape et sosialt miljø rundt gaming og e-sport på UiO!",
   icons: {
-    icon: "/logo_2024_neon_pink.png",
-    shortcut: "/logo_2024_neon_pink.png",
-    apple: "/logo_2024_neon_pink.png",
+    icon: { url: "/icon.png", sizes: "96x96", type: "image/png" },
+    apple: { url: "/apple-icon.png", sizes: "180x180" },
   },
 }
 
