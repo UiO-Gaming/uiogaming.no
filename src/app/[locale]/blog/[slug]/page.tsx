@@ -152,6 +152,8 @@ const BlogPost = async ({ params }: BlogPageParams) => {
                 height={400}
                 sizes="(max-width: 850px) 100vw, 850px"
                 className={styles.headerImage}
+                loading="eager"
+                fetchPriority="high"
               />
             )}
             <h1 className={styles.title}>{data.title}</h1>

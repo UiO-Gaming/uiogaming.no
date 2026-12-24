@@ -14,6 +14,8 @@ const Hero = () => {
           alt="UiO Gaming logo"
           width={187}
           height={256}
+          loading="eager"
+          fetchPriority="high"
         />
         <p>{t("text")}</p>
       </div>
