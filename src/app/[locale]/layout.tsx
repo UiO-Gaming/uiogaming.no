@@ -2,6 +2,7 @@ import "@/app/globals.css"
 
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import type { Metadata, Viewport } from "next"
+import { Nunito } from "next/font/google"
 import { getMessages } from "next-intl/server"
 import { notFound } from "next/navigation"
 
@@ -14,6 +15,11 @@ import { routing } from "@/i18n/routing"
 // translations on the server, so only these need to be sent to the browser.
 // Add to this list when a client component starts using a new namespace
 const CLIENT_NAMESPACES = ["about", "buttons", "common", "office"]
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  variable: "--font-nunito",
+})
 
 export const metadata: Metadata = {
   // Resolves relative URLs in metadata, like Open Graph images and alternates
@@ -55,7 +61,7 @@ export default async function RootLayout({
   )
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={nunito.variable}>
       <body>
         <NextIntlClientProvider locale={locale} messages={clientMessages}>
           <LanguageSelector />
