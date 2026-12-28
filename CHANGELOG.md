@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/UiO-Gaming/uiogaming.no/compare/uiogaming.no-1.0.2...uiogaming.no-1.0.3) (2026-12-28)
+
+
+### Bug Fixes
+
+* convert social links to cards ([a8a4d85](https://github.com/UiO-Gaming/uiogaming.no/commit/a8a4d85dcb8e3b5fecdb221d5444783979e24b13))
+
 ## [1.0.2](https://github.com/UiO-Gaming/uiogaming.no/compare/uiogaming.no-1.0.1...uiogaming.no-1.0.2) (2026-12-24)
 
 
