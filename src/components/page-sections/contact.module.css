@@ -1,16 +1,47 @@
 .container {
   display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
-  justify-content: center;
+  margin: 0;
+  padding: 0;
 }
-.item {
+
+.card {
   display: flex;
-  gap: 0.5rem;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1.5rem 0.5rem;
+
+  font-size: 1.2rem;
+  color: var(--text-color);
+  background-color: var(--secondary-background-color);
+  box-shadow: var(--shadow);
 }
-.left {
-  justify-self: end;
+.card:hover,
+.card:focus-visible {
+  color: var(--link-color-hover);
 }
-.right {
-  justify-self: start;
+.card:focus-visible {
+  outline: 3px solid var(--link-color-hover);
+  outline-offset: 3px;
+}
+
+.icon {
+  font-size: 2.5rem;
+}
+
+@media (min-width: 30em) {
+  .card {
+    min-width: 12rem;
+    padding: 2rem 1.5rem;
+  }
+}
+@media (min-width: 70em) {
+  .container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
 }

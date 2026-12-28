@@ -13,88 +13,48 @@ import {
   FaYoutube,
 } from "react-icons/fa"
 
+const SOCIAL_LINKS = [
+  { label: "Discord", url: "https://discord.uiogaming.no", Icon: FaDiscord },
+  {
+    label: "Instagram",
+    url: "https://instagram.uiogaming.no",
+    Icon: FaInstagram,
+  },
+  { label: "TikTok", url: "https://tiktok.uiogaming.no", Icon: FaTiktok },
+  { label: "Twitch", url: "https://twitch.uiogaming.no", Icon: FaTwitch },
+  { label: "YouTube", url: "https://youtube.uiogaming.no", Icon: FaYoutube },
+  { label: "Facebook", url: "https://facebook.uiogaming.no", Icon: FaFacebook },
+  { label: "GitHub", url: "https://github.uiogaming.no", Icon: FaGithub },
+]
+
 const Contact = () => {
   const t = useTranslations("contact")
 
   return (
     <section id="contact">
       <h2 className="section-center-header">{t("title")}</h2>
-      <div className={styles.container}>
-        <div className={styles.item}>
-          <FaAt />
-          <a href="mailto:styret@uiogaming.no">{t("email")}</a>
-        </div>
-        <div className={styles.item}>
-          <FaDiscord />
-          <a
-            href="https://discord.uiogaming.no"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Discord
+      {/* Safari drops list semantics without the explicit role */}
+      <ul role="list" className={styles.container}>
+        <li>
+          <a href="mailto:styret@uiogaming.no" className={styles.card}>
+            <FaAt className={styles.icon} aria-hidden="true" />
+            {t("email")}
           </a>
-        </div>
-        <div className={styles.item}>
-          <FaInstagram />
-          <a
-            href="https://instagram.uiogaming.no"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Instagram
-          </a>
-        </div>
-        <div className={styles.item}>
-          <FaTiktok />
-          <a
-            href="https://tiktok.uiogaming.no"
-            target="_blank"
-            rel="noreferrer"
-          >
-            TikTok
-          </a>
-        </div>
-        <div className={styles.item}>
-          <FaTwitch />
-          <a
-            href="https://twitch.uiogaming.no"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Twitch
-          </a>
-        </div>
-        <div className={styles.item}>
-          <FaYoutube />
-          <a
-            href="https://youtube.uiogaming.no"
-            target="_blank"
-            rel="noreferrer"
-          >
-            YouTube
-          </a>
-        </div>
-        <div className={styles.item}>
-          <FaFacebook />
-          <a
-            href="https://facebook.uiogaming.no"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Facebook
-          </a>
-        </div>
-        <div className={styles.item}>
-          <FaGithub />
-          <a
-            href="https://github.uiogaming.no"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
-        </div>
-      </div>
+        </li>
+        {SOCIAL_LINKS.map(({ label, url, Icon }) => (
+          <li key={url}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noreferrer"
+              className={styles.card}
+            >
+              <Icon className={styles.icon} aria-hidden="true" />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
